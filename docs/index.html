@@ -7,33 +7,216 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>TableGuard | CSV quality gate</title>
 <style>
-:root{color-scheme:light dark;--bg:#eff4f4;--surface:#fff;--text:#18292e;--muted:#4c6268;--line:#cedbdd;--accent:#096c68;--accent-bg:#e0f3ed;--bad:#8f2b34;--bad-bg:#ffe9e9;--code:#e6eeee}
-@media(prefers-color-scheme:dark){:root{--bg:#102024;--surface:#162a2e;--text:#f0f8f8;--muted:#abc5c9;--line:#385459;--accent:#77dfca;--accent-bg:#203d38;--bad:#ffb9c2;--bad-bg:#3c272e;--code:#243b40}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(1120px,100% - 32px);margin:auto;padding:32px 0 56px}a{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}a:hover{text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:25px;border-bottom:1px solid var(--line)}.wordmark{font-weight:850;letter-spacing:-.05em;font-size:1.65rem}.tag{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.hero{max-width:780px;padding:54px 0 30px}h1{font-size:clamp(2.3rem,5.7vw,4.7rem);line-height:1.03;letter-spacing:-.055em;margin:8px 0 24px}h2{letter-spacing:-.025em;font-size:1.55rem;line-height:1.25;margin:0 0 8px}p{color:var(--muted);margin:0 0 18px}.hero p{font-size:1.1rem}.chip{display:inline-block;background:var(--accent-bg);color:var(--accent);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:750}.shell{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px)}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.modes button{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 8px;cursor:pointer;font:inherit;font-weight:650;font-size:.93rem}.modes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}.status{font-weight:750;display:inline-block;font-size:.9rem;border-radius:999px;padding:6px 14px;text-transform:uppercase;background:var(--accent-bg);color:var(--accent)}.status.failed{background:var(--bad-bg);color:var(--bad)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}.metric{background:var(--bg);border-radius:13px;padding:16px}.metric strong{font-size:clamp(1.25rem,3vw,2.6rem);line-height:1.2;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.045em;overflow-wrap:anywhere}.metric span{display:block;font-weight:650;font-size:.77rem;color:var(--muted)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.sub{font-size:.9rem;font-weight:700;margin:8px 0;color:var(--muted)}.bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 0;align-items:center;font-size:.88rem}.bars li strong{font-variant-numeric:tabular-nums}.track{grid-column:1/-1;background:var(--bg);height:6px;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--bad);border-radius:99px}.table-wrap{max-width:100%;overflow:auto;overscroll-behavior-inline:contain}table{width:100%;border-collapse:collapse;font-size:.88rem}th{text-align:left;color:var(--muted)}th,td{padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{overflow-wrap:anywhere}.command,.json{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:10px;padding:15px;line-height:1.45;font: .87rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text);margin:12px 0}details summary{cursor:pointer;color:var(--accent);font-weight:700}footer{margin:25px 0;color:var(--muted);font-size:.88rem}.foot-link{display:inline-block;margin-right:16px}
-@media(max-width:650px){main{width:calc(100% - 24px);padding:22px 0 42px}.hero{padding:32px 0 20px}.brand{align-items:flex-start}.two{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px}.metric span{font-size:.72rem}.card{border-radius:13px}}
+:root {
+  color-scheme: light;
+  --paper:#f5efe4; --sheet:#fffaf2; --inset:#f3e8d7; --ink:#302327; --muted:#65545a;
+  --plum:#692e4b; --plum-soft:#ead5df; --chosen:#55213e; --chosen-ink:#fffaf2;
+  --clay:#98512c; --clay-soft:#f2dfc9; --rule:#d8c5ba; --control:#977b74;
+  --pass:#5a4a17; --pass-bg:#f4e9bf; --fail:#8e2737; --fail-bg:#f8dfe1;
+  --focus:#8a3f00; --bar:#9d4e27; --shadow:0 13px 36px rgba(55,28,34,.08);
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#211e20; --sheet:#2f282c; --inset:#3c3134; --ink:#f6ebdd; --muted:#d1bdaf;
+  --plum:#efb7cf; --plum-soft:#4d3040; --chosen:#e0b1c5; --chosen-ink:#2f1623;
+  --clay:#f0b97c; --clay-soft:#493a2e; --rule:#624d51; --control:#a48a84;
+  --pass:#f5d58c; --pass-bg:#4b3b24; --fail:#ffc0bf; --fail-bg:#5a2933;
+  --focus:#fbc37c; --bar:#e9a06d; --shadow:0 13px 36px rgba(0,0,0,.23);
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme]) {
+    color-scheme:dark;
+    --paper:#211e20; --sheet:#2f282c; --inset:#3c3134; --ink:#f6ebdd; --muted:#d1bdaf;
+    --plum:#efb7cf; --plum-soft:#4d3040; --chosen:#e0b1c5; --chosen-ink:#2f1623;
+    --clay:#f0b97c; --clay-soft:#493a2e; --rule:#624d51; --control:#a48a84;
+    --pass:#f5d58c; --pass-bg:#4b3b24; --fail:#ffc0bf; --fail-bg:#5a2933;
+    --focus:#fbc37c; --bar:#e9a06d; --shadow:0 13px 36px rgba(0,0,0,.23);
+  }
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input {font:inherit}
+a {color:var(--plum);font-weight:650;text-decoration-thickness:1.5px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover {text-decoration-thickness:2.5px}
+button {cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+main {width:min(1240px,calc(100% - 48px));margin:0 auto;padding-bottom:56px}
+.brand {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.identity {display:flex;align-items:center;gap:12px;min-width:0}
+.mark {width:43px;height:43px;flex:0 0 43px;background:var(--chosen);color:var(--chosen-ink);border-radius:9px;display:grid;place-items:center}
+.mark svg {width:25px;height:25px}
+.wordmark {font-size:1.43rem;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.tag {font-size:.72rem;text-transform:uppercase;font-weight:760;letter-spacing:.085em;color:var(--muted);margin-top:4px}
+.nav {display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.nav a,.theme-toggle {display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 13px;border:1px solid var(--control);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:.89rem;font-weight:700;text-decoration:none}
+.nav a:hover,.theme-toggle:hover {background:var(--inset);color:var(--plum)}
+.theme-toggle svg {width:17px;height:17px;flex:0 0 17px}
+.hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,330px);align-items:end;gap:42px;padding:52px 0 35px}
+.eyebrow {display:flex;align-items:center;gap:9px;color:var(--clay);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:820}
+.eyebrow:before {content:"";width:28px;height:2px;background:var(--clay);flex:0 0 28px}
+h1 {font-family:Georgia,Cambria,"Times New Roman",serif;font-weight:normal;font-size:clamp(2.55rem,5.1vw,4.85rem);letter-spacing:-.047em;line-height:1.03;margin:13px 0 19px;color:var(--plum)}
+h1 em {font-weight:normal;color:var(--clay)}
+h2,h3,p {margin:0}
+h2 {font-size:1.45rem;line-height:1.25;letter-spacing:-.03em}
+h3 {font-size:1.05rem;letter-spacing:-.015em;line-height:1.3}
+p {color:var(--muted)}
+.intro {font-size:1.07rem;max-width:710px}
+.proof-card {background:var(--inset);border-left:4px solid var(--clay);padding:18px 20px 18px 22px;border-radius:0 10px 10px 0}
+.proof-card .tag {color:var(--clay);margin:0 0 12px}
+.proof-row {display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.88rem;color:var(--muted)}
+.proof-row:last-child {border:0;padding-bottom:0}
+.proof-row strong {color:var(--ink);font-size:.95rem}
+.shell {display:grid;grid-template-columns:minmax(0,1fr);gap:23px}
+.card {background:var(--sheet);border:1px solid var(--rule);border-radius:15px;box-shadow:var(--shadow);min-width:0}
+.audit {display:grid;grid-template-columns:255px minmax(0,1fr)}
+.audit-sidebar {border-right:1px solid var(--rule);background:var(--inset);border-radius:14px 0 0 14px;padding:23px 18px 22px}
+.section-number {font-size:.75rem;font-weight:780;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.audit-sidebar h2 {margin:7px 0 7px;font-size:1.25rem}
+.audit-sidebar p {font-size:.85rem}
+.modes {display:grid;gap:9px;margin-top:20px}
+.modes button {display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:12px 10px;min-height:67px;text-align:left;background:var(--sheet);border:1px solid var(--control);border-radius:9px;color:var(--ink)}
+.modes button:hover {border-color:var(--plum);background:var(--plum-soft)}
+.modes button[aria-pressed="true"] {background:var(--chosen);color:var(--chosen-ink);border-color:var(--chosen)}
+.mode-num {display:grid;place-items:center;width:26px;height:26px;border-radius:5px;background:var(--clay-soft);color:var(--clay);font-size:.72rem;font-weight:850;font-variant-numeric:tabular-nums}
+.modes button[aria-pressed="true"] .mode-num {background:var(--plum-soft);color:var(--plum)}
+.mode-label {font-size:.94rem;font-weight:770;line-height:1.25;display:block}
+.mode-note {font-size:.74rem;line-height:1.35;color:var(--muted);display:block;margin-top:4px}
+.modes button[aria-pressed="true"] .mode-note {color:var(--chosen-ink)}
+.sidebar-note {margin-top:21px;padding-top:16px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
+.audit-body {padding:27px 30px 22px;min-width:0}
+.audit-head {display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.audit-title {margin:7px 0 6px}
+.sub {font-size:.87rem;color:var(--muted)}
+#outcome {display:flex;flex-direction:column;gap:4px;align-items:flex-end;text-align:right;min-width:0}
+.status {display:inline-flex;align-items:center;gap:8px;font-weight:820;font-size:.78rem;letter-spacing:.08em;border-radius:6px;padding:7px 12px;text-transform:uppercase;background:var(--pass-bg);color:var(--pass);border:1px solid transparent}
+.status:before {content:"";width:6px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-1px);flex:0 0 6px}
+.status.failed {background:var(--fail-bg);color:var(--fail)}
+.status.failed:before {content:"!";width:auto;height:auto;border:0;transform:none;font-weight:900;flex:0 0 auto}
+.metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:21px 0 23px}
+.metric {border:1px solid var(--rule);border-top:3px solid var(--clay);border-radius:9px;padding:15px 14px 13px;background:var(--sheet);min-width:0}
+.metric:nth-child(2){border-top-color:var(--plum)}
+.metric:nth-child(3){border-top-color:var(--fail)}
+.metric:last-child {background:var(--inset)}
+.metric strong {font-size:clamp(1.35rem,3vw,2.6rem);font-weight:750;line-height:1.15;display:block;margin:5px 0 7px;font-variant-numeric:tabular-nums;letter-spacing:-.055em;overflow-wrap:anywhere}
+.metric span {display:block;font-weight:710;font-size:.78rem;color:var(--muted)}
+.metric .tag {margin:0;color:var(--clay);font-size:.66rem}
+.two {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
+.report-panel {min-width:0;border:1px solid var(--rule);border-radius:11px;padding:16px;background:var(--sheet)}
+.report-panel h3 {margin-bottom:5px}
+.report-panel .sub {margin-bottom:12px}
+.bars {list-style:none;margin:8px 0 0;padding:0}
+.bars li {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;padding:7px 0;font-size:.84rem;align-items:center}
+.bars li span {overflow-wrap:anywhere}
+.bars li strong {font-variant-numeric:tabular-nums}
+.track {grid-column:1/-1;background:var(--inset);height:7px;border-radius:2px;overflow:hidden}
+.fill {height:100%;background:var(--bar);border-radius:2px}
+.empty-state {background:var(--inset);padding:16px;border-radius:8px;font-size:.87rem;color:var(--muted);border-left:3px solid var(--clay)}
+.table-wrap {max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+table {width:100%;border-collapse:collapse;font-size:.82rem;table-layout:auto}
+th {text-align:left;color:var(--muted);font-size:.72rem;letter-spacing:.035em;text-transform:uppercase;background:var(--inset)}
+th,td {padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+td {overflow-wrap:anywhere}
+td:first-child {font-weight:650;max-width:175px}
+td:nth-child(2) {font-variant-numeric:tabular-nums}
+details {margin-top:19px;border-top:1px solid var(--rule);padding-top:16px}
+details summary {cursor:pointer;color:var(--plum);font-weight:770;min-height:32px;line-height:32px}
+details summary:hover {text-decoration:underline}
+.command,.json {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--inset);border:1px solid var(--rule);border-radius:9px;padding:15px;font:.87rem/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:var(--ink);margin:13px 0 0}
+.run-card {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;padding:27px 30px;align-items:start}
+.run-card h2 {margin:7px 0 9px}
+.run-card p {font-size:.91rem}
+.exitcodes {display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+.exitcode {border-radius:6px;background:var(--inset);color:var(--ink);padding:6px 9px;font-size:.77rem;font-weight:720;border:1px solid var(--rule)}
+.exitcode b {color:var(--plum);margin-right:3px;font-family:ui-monospace,Consolas,monospace}
+.links {display:flex;flex-wrap:wrap;gap:9px 18px;padding-top:14px;font-size:.9rem}
+footer {border-top:1px solid var(--rule);margin-top:30px;padding-top:21px;display:flex;gap:17px;justify-content:space-between;align-items:flex-start;color:var(--muted);font-size:.84rem}
+footer p {max-width:780px}
+@media(max-width:960px) {
+  .audit {grid-template-columns:222px minmax(0,1fr)}
+  .audit-body {padding:24px 20px}
+  .two {grid-template-columns:minmax(0,1fr)}
+  .hero {gap:25px;grid-template-columns:minmax(0,1fr) 265px}
+}
+@media(max-width:720px) {
+  main{width:calc(100% - 28px);padding-bottom:40px}
+  .brand{padding:17px 0;gap:12px;align-items:flex-start}
+  .nav {gap:7px}
+  .nav a,.theme-toggle {min-height:42px;padding:7px 9px;font-size:.81rem}
+  .hero {grid-template-columns:minmax(0,1fr);gap:19px;padding:34px 0 24px}
+  .hero h1 {font-size:clamp(2.45rem,8.2vw,3.9rem)}
+  .proof-card {padding:13px 17px}
+  .proof-row {padding:5px 0}
+  .audit {grid-template-columns:minmax(0,1fr)}
+  .audit-sidebar {border-right:0;border-bottom:1px solid var(--rule);border-radius:14px 14px 0 0;padding:16px}
+  .modes {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+  .modes button {padding:10px 8px;grid-template-columns:23px minmax(0,1fr);gap:7px}
+  .mode-num {width:22px;height:22px}
+  .mode-label {font-size:.87rem}
+  .mode-note {font-size:.72rem}
+  .sidebar-note {display:none}
+  .audit-body {padding:19px 15px}
+  .audit-head {gap:10px;align-items:flex-start}
+  .metrics {gap:7px;margin:17px 0}
+  .metric {padding:10px 8px}
+  .metric span {font-size:.72rem}
+  .metric strong {font-size:clamp(1.18rem,4vw,2.2rem)}
+  .run-card {grid-template-columns:minmax(0,1fr);gap:18px;padding:19px 15px}
+  footer {flex-direction:column;gap:8px}
+}
+@media(max-width:400px) {
+  .brand {flex-wrap:wrap}
+  .nav {justify-content:flex-start;width:100%}
+  .audit-head {flex-wrap:wrap}
+  #outcome {align-items:flex-start;text-align:left;flex:1 0 100%;flex-direction:row;align-items:center;gap:8px}
+  #outcome .sub {font-size:.77rem}
+  .metric .tag {font-size:.6rem}
+  .metric strong {font-size:1.14rem}
+  .report-panel {padding:12px}
+  th,td {padding:8px 4px;font-size:.75rem}
+}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div><div class="wordmark">TableGuard<span style="color:var(--accent)">.</span></div><div class="tag">Open source · MIT · v0.1.0</div></div><a href="https://github.com/LeORM96/TableGuard">View GitHub ↗</a></header>
-<section class="hero"><span class="chip">Offline CSV contract validation</span><h1>Catch bad data before it reaches your dashboard.</h1><p>Inspect reproducible reports from a real local validation run. The hosted page only displays synthetic fixture evidence; validate your own files locally with the Python CLI. Nothing is uploaded.</p></section>
-<div class="shell">
-<section class="card" aria-labelledby="replay-title">
-<h2 id="replay-title">Explore the quality gate</h2><p>Switch between small, readable examples and a deterministic 100,000-record stress test.</p>
-<div class="modes" aria-label="Fixture selection"><button type="button" aria-pressed="true" data-report="clean">Clean fixture</button><button type="button" aria-pressed="false" data-report="broken">Broken fixture</button><button type="button" aria-pressed="false" data-report="batch-clean">100k clean</button><button type="button" aria-pressed="false" data-report="batch-broken">100k broken</button></div>
-<div id="outcome" role="status" aria-live="polite"><span class="status" id="status">Passed</span> <span id="fixture-label" class="sub">3-record clean export</span></div>
-<div class="metrics"><div class="metric"><strong id="rows">3</strong><span>Data records scanned</span></div><div class="metric"><strong id="bad-rows">0</strong><span>Records with errors</span></div><div class="metric"><strong id="violations">0</strong><span>Total violations</span></div></div>
-<div class="two"><div><h3>Violation types</h3><div id="counts"></div></div><div><h3>Sample locations</h3><p class="sub">One-based data-record and header positions, without values.</p><div id="samples"></div></div></div>
-<details><summary>View original JSON report</summary><pre class="json" id="report-json"></pre></details>
+<header class="brand">
+  <div class="identity">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="24" height="24" rx="3"/><path d="M4 12h24M14 4v24M4 20h10M19 21l3 3 5-6"/></svg></div>
+    <div><div class="wordmark">TableGuard</div><div class="tag">Open source · MIT · v0.1.0</div></div>
+  </div>
+  <nav class="nav" aria-label="Page controls">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span id="theme-label">Dark mode</span></button>
+    <a href="https://github.com/LeORM96/TableGuard">GitHub</a>
+  </nav>
+</header>
+<section class="hero" aria-labelledby="hero-heading">
+  <div><div class="eyebrow">Offline CSV contract validation</div><h1 id="hero-heading">Know your data.<br><em>Trust your dashboard.</em></h1><p class="intro">Inspect actual reproducible validation reports before a broken export becomes an unreliable analysis. This hosted audit displays synthetic evidence only; validate your own files locally with the Python CLI. Nothing is uploaded.</p></div>
+  <aside class="proof-card" aria-label="Demonstration properties"><div class="tag">Evidence notebook</div><div class="proof-row"><span>Synthetic batch size</span><strong>100,000</strong></div><div class="proof-row"><span>Replay fixtures</span><strong>04</strong></div><div class="proof-row"><span>Files sent</span><strong>0</strong></div></aside>
 </section>
-<section class="card"><h2>Run it locally</h2><p>Requires Python 3.11+. No service account, paid dependency or API key. Exit 0 means pass, 1 is a contract violation, and 2 indicates an operational error. Treat incomplete checks as failures.</p>
-<pre class="command">git clone https://github.com/LeORM96/TableGuard.git
+<div class="shell">
+<section class="card audit" aria-labelledby="replay-title">
+  <aside class="audit-sidebar"><div class="section-number">01 / Replay</div><h2 id="replay-title">Select an export</h2><p>Choose a fictional export and inspect its original CLI report.</p>
+    <div class="modes" role="group" aria-label="Fixture selection">
+      <button type="button" aria-pressed="true" data-report="clean"><span class="mode-num" aria-hidden="true">01</span><span><span class="mode-label">Clean fixture</span><span class="mode-note">Three valid records</span></span></button>
+      <button type="button" aria-pressed="false" data-report="broken"><span class="mode-num" aria-hidden="true">02</span><span><span class="mode-label">Broken fixture</span><span class="mode-note">Five illustrative records</span></span></button>
+      <button type="button" aria-pressed="false" data-report="batch-clean"><span class="mode-num" aria-hidden="true">03</span><span><span class="mode-label">100k clean</span><span class="mode-note">Large valid export</span></span></button>
+      <button type="button" aria-pressed="false" data-report="batch-broken"><span class="mode-num" aria-hidden="true">04</span><span><span class="mode-label">100k broken</span><span class="mode-note">Controlled injected defects</span></span></button>
+    </div><p class="sidebar-note">Each replay is generated by the same contract validator. Results are not edited or invented for the web page.</p>
+  </aside>
+  <div class="audit-body">
+    <div class="audit-head"><div><div class="section-number">02 / Results</div><h2 class="audit-title">Validation report</h2><p class="sub">Reproduced from the local command-line quality gate.</p></div><div id="outcome" role="status" aria-live="polite" aria-atomic="true"><span class="status" id="status">Passed</span><span id="fixture-label" class="sub">3-record clean export</span></div></div>
+    <div class="metrics"><div class="metric"><div class="tag">01 · Volume</div><strong id="rows">3</strong><span>Data records scanned</span></div><div class="metric"><div class="tag">02 · Integrity</div><strong id="bad-rows">0</strong><span>Records with errors</span></div><div class="metric"><div class="tag">03 · Findings</div><strong id="violations">0</strong><span>Total violations</span></div></div>
+    <div class="two"><div class="report-panel"><h3>Violation types</h3><p class="sub">Checks grouped by rule.</p><div id="counts"></div></div><div class="report-panel"><h3>Sample locations</h3><p class="sub">One-based data-record and header positions, without values.</p><div id="samples"></div></div></div>
+    <details><summary>View original JSON report</summary><pre class="json" id="report-json"></pre></details>
+  </div>
+</section>
+<section class="card run-card" aria-labelledby="run-title">
+  <div><div class="section-number">03 / Reproduce</div><h2 id="run-title">Run it on your own files</h2><p>Requires Python 3.11+. No service account, paid dependency or API key. Treat incomplete checks as failures.</p><div class="exitcodes" aria-label="Exit codes"><span class="exitcode"><b>0</b> Pass</span><span class="exitcode"><b>1</b> Violation</span><span class="exitcode"><b>2</b> Operational error</span></div></div>
+  <div><div class="tag">Terminal · local only</div><pre class="command">git clone https://github.com/LeORM96/TableGuard.git
 cd TableGuard
-python -m tableguard examples/orders.bad.csv --contract examples/orders.contract.json</pre>
-<p><a href="https://github.com/LeORM96/TableGuard#example-json-contract">Write a contract</a> · <a href="https://github.com/LeORM96/TableGuard/blob/main/ROADMAP.md">Contribute</a></p>
+python -m tableguard examples/orders.bad.csv --contract examples/orders.contract.json</pre><div class="links"><a href="https://github.com/LeORM96/TableGuard#example-json-contract">Write a contract</a><a href="https://github.com/LeORM96/TableGuard/blob/main/ROADMAP.md">Contribute</a></div></div>
 </section>
 </div>
-<footer>Controlled fictional exports and deterministic injected defects, not customer deployments or adoption evidence. AI-assisted open-source development. <span class="foot-link"><a href="https://github.com/LeORM96/TableGuard/blob/main/SECURITY.md">Security scope</a></span></footer>
+<footer><p>Controlled fictional exports and deterministic injected defects, not customer deployments or adoption evidence. AI-assisted open-source development.</p><a href="https://github.com/LeORM96/TableGuard/blob/main/SECURITY.md">Security scope</a></footer>
 </main>
 <script type="application/json" id="reports">{"clean":{"report_version":1,"status":"passed","complete":true,"data_rows_scanned":3,"data_rows_with_violations":0,"header_columns":7,"violation_count":0,"counts":{},"samples":[],"samples_omitted":0},"broken":{"report_version":1,"status":"failed","complete":true,"data_rows_scanned":5,"data_rows_with_violations":4,"header_columns":7,"violation_count":9,"counts":{"below_min":2,"blank_required":1,"duplicate_key":1,"invalid_boolean":1,"invalid_date":1,"invalid_integer":1,"invalid_number":1,"not_in_enum":1},"samples":[{"code":"invalid_date","row":2,"column":2},{"code":"below_min","row":2,"column":3},{"code":"below_min","row":2,"column":4},{"code":"not_in_enum","row":2,"column":5},{"code":"invalid_boolean","row":2,"column":6},{"code":"duplicate_key","row":3,"key":1,"first_row":1},{"code":"invalid_integer","row":4,"column":3},{"code":"invalid_number","row":4,"column":4},{"code":"blank_required","row":5,"column":1}],"samples_omitted":0},"batch-clean":{"report_version":1,"status":"passed","complete":true,"data_rows_scanned":100000,"data_rows_with_violations":0,"header_columns":7,"violation_count":0,"counts":{},"samples":[],"samples_omitted":0},"batch-broken":{"report_version":1,"status":"failed","complete":true,"data_rows_scanned":100000,"data_rows_with_violations":4,"header_columns":7,"violation_count":4,"counts":{"below_min":1,"duplicate_key":1,"invalid_date":1,"not_in_enum":1},"samples":[{"code":"duplicate_key","row":2,"key":1,"first_row":1},{"code":"invalid_date","row":3,"column":2},{"code":"below_min","row":4,"column":3},{"code":"not_in_enum","row":5,"column":5}],"samples_omitted":0}}</script>
 <script>
@@ -52,14 +235,14 @@ function render(key){
  $("bad-rows").textContent=r.data_rows_with_violations.toLocaleString("en-US");
  $("violations").textContent=r.violation_count.toLocaleString("en-US");
  const types=Object.entries(r.counts),counts=$("counts");counts.replaceChildren();
- if(!types.length)counts.append(node("p","No violations found."));
+ if(!types.length)counts.append(node("p","No violations found.","empty-state"));
  else{
   const max=Math.max(...types.map(([,v])=>v)),list=node("ul",undefined,"bars");
   types.forEach(([code,value])=>{const li=node("li");li.append(node("span",code),node("strong",String(value)));const track=node("div",undefined,"track"),fill=node("div",undefined,"fill");fill.style.width=(value/max*100)+"%";track.append(fill);li.append(track);list.append(li);});
   counts.append(list);
  }
  const samples=$("samples");samples.replaceChildren();
- if(!r.samples.length)samples.append(node("p","No error locations to show."));
+ if(!r.samples.length)samples.append(node("p","No error locations to show.","empty-state"));
  else{
   const wrap=node("div",undefined,"table-wrap"),table=node("table"),head=node("thead"),hr=node("tr");
   ["Code","Row","Location"].forEach(t=>{const th=node("th",t);th.scope="col";hr.append(th);});head.append(hr);table.append(head);const body=node("tbody");
@@ -68,6 +251,18 @@ function render(key){
  $("report-json").textContent=JSON.stringify(r,null,2);
 }
 document.querySelectorAll("[data-report]").forEach(btn=>btn.addEventListener("click",()=>render(btn.dataset.report)));
+const root=document.documentElement;
+const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
+let chosenTheme=null;
+function updateTheme(theme) {
+  root.dataset.theme=theme;
+  const next=theme==="dark"?"light":"dark";
+  $("theme-label").textContent=next==="dark"?"Dark mode":"Light mode";
+  $("theme-toggle").setAttribute("aria-label","Switch to "+next+" mode");
+}
+$("theme-toggle").addEventListener("click",()=>{chosenTheme=root.dataset.theme==="dark"?"light":"dark";updateTheme(chosenTheme);});
+if(systemTheme.addEventListener) systemTheme.addEventListener("change",e=>{if(!chosenTheme)updateTheme(e.matches?"dark":"light");});
+updateTheme(systemTheme.matches?"dark":"light");
 render("clean");
 </script>
 </body>
