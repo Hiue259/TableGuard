@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TableGuard offline CSV quality gate. Explore reproducible synthetic validation reports.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TableGuard | CSV quality gate</title>
+<style>
+:root{color-scheme:light dark;--bg:#eff4f4;--surface:#fff;--text:#18292e;--muted:#4c6268;--line:#cedbdd;--accent:#096c68;--accent-bg:#e0f3ed;--bad:#8f2b34;--bad-bg:#ffe9e9;--code:#e6eeee}
+@media(prefers-color-scheme:dark){:root{--bg:#102024;--surface:#162a2e;--text:#f0f8f8;--muted:#abc5c9;--line:#385459;--accent:#77dfca;--accent-bg:#203d38;--bad:#ffb9c2;--bad-bg:#3c272e;--code:#243b40}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(1120px,100% - 32px);margin:auto;padding:32px 0 56px}a{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}a:hover{text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:25px;border-bottom:1px solid var(--line)}.wordmark{font-weight:850;letter-spacing:-.05em;font-size:1.65rem}.tag{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.hero{max-width:780px;padding:54px 0 30px}h1{font-size:clamp(2.3rem,5.7vw,4.7rem);line-height:1.03;letter-spacing:-.055em;margin:8px 0 24px}h2{letter-spacing:-.025em;font-size:1.55rem;line-height:1.25;margin:0 0 8px}p{color:var(--muted);margin:0 0 18px}.hero p{font-size:1.1rem}.chip{display:inline-block;background:var(--accent-bg);color:var(--accent);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:750}.shell{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px)}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.modes button{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 8px;cursor:pointer;font:inherit;font-weight:650;font-size:.93rem}.modes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}.status{font-weight:750;display:inline-block;font-size:.9rem;border-radius:999px;padding:6px 14px;text-transform:uppercase;background:var(--accent-bg);color:var(--accent)}.status.failed{background:var(--bad-bg);color:var(--bad)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}.metric{background:var(--bg);border-radius:13px;padding:16px}.metric strong{font-size:clamp(1.25rem,3vw,2.6rem);line-height:1.2;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.045em;overflow-wrap:anywhere}.metric span{display:block;font-weight:650;font-size:.77rem;color:var(--muted)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.sub{font-size:.9rem;font-weight:700;margin:8px 0;color:var(--muted)}.bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 0;align-items:center;font-size:.88rem}.bars li strong{font-variant-numeric:tabular-nums}.track{grid-column:1/-1;background:var(--bg);height:6px;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--bad);border-radius:99px}.table-wrap{max-width:100%;overflow:auto;overscroll-behavior-inline:contain}table{width:100%;border-collapse:collapse;font-size:.88rem}th{text-align:left;color:var(--muted)}th,td{padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{overflow-wrap:anywhere}.command,.json{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:10px;padding:15px;line-height:1.45;font: .87rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text);margin:12px 0}details summary{cursor:pointer;color:var(--accent);font-weight:700}footer{margin:25px 0;color:var(--muted);font-size:.88rem}.foot-link{display:inline-block;margin-right:16px}
+@media(max-width:650px){main{width:calc(100% - 24px);padding:22px 0 42px}.hero{padding:32px 0 20px}.brand{align-items:flex-start}.two{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px}.metric span{font-size:.72rem}.card{border-radius:13px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><div><div class="wordmark">TableGuard<span style="color:var(--accent)">.</span></div><div class="tag">Open source · MIT · v0.1.0</div></div><a href="https://github.com/LeORM96/TableGuard">View GitHub ↗</a></header>
+<section class="hero"><span class="chip">Offline CSV contract validation</span><h1>Catch bad data before it reaches your dashboard.</h1><p>Inspect reproducible reports from a real local validation run. The hosted page only displays synthetic fixture evidence; validate your own files locally with the Python CLI. Nothing is uploaded.</p></section>
+<div class="shell">
+<section class="card" aria-labelledby="replay-title">
+<h2 id="replay-title">Explore the quality gate</h2><p>Switch between small, readable examples and a deterministic 100,000-record stress test.</p>
+<div class="modes" aria-label="Fixture selection"><button type="button" aria-pressed="true" data-report="clean">Clean fixture</button><button type="button" aria-pressed="false" data-report="broken">Broken fixture</button><button type="button" aria-pressed="false" data-report="batch-clean">100k clean</button><button type="button" aria-pressed="false" data-report="batch-broken">100k broken</button></div>
+<div id="outcome" role="status" aria-live="polite"><span class="status" id="status">Passed</span> <span id="fixture-label" class="sub">3-record clean export</span></div>
+<div class="metrics"><div class="metric"><strong id="rows">3</strong><span>Data records scanned</span></div><div class="metric"><strong id="bad-rows">0</strong><span>Records with errors</span></div><div class="metric"><strong id="violations">0</strong><span>Total violations</span></div></div>
+<div class="two"><div><h3>Violation types</h3><div id="counts"></div></div><div><h3>Sample locations</h3><p class="sub">One-based data-record and header positions, without values.</p><div id="samples"></div></div></div>
+<details><summary>View original JSON report</summary><pre class="json" id="report-json"></pre></details>
+</section>
+<section class="card"><h2>Run it locally</h2><p>Requires Python 3.11+. No service account, paid dependency or API key. Exit 0 means pass, 1 is a contract violation, and 2 indicates an operational error. Treat incomplete checks as failures.</p>
+<pre class="command">git clone https://github.com/LeORM96/TableGuard.git
+cd TableGuard
+python -m tableguard examples/orders.bad.csv --contract examples/orders.contract.json</pre>
+<p><a href="https://github.com/LeORM96/TableGuard#example-json-contract">Write a contract</a> · <a href="https://github.com/LeORM96/TableGuard/blob/main/ROADMAP.md">Contribute</a></p>
+</section>
+</div>
+<footer>Controlled fictional exports and deterministic injected defects, not customer deployments or adoption evidence. AI-assisted open-source development. <span class="foot-link"><a href="https://github.com/LeORM96/TableGuard/blob/main/SECURITY.md">Security scope</a></span></footer>
+</main>
+<script type="application/json" id="reports">{"clean":{"report_version":1,"status":"passed","complete":true,"data_rows_scanned":3,"data_rows_with_violations":0,"header_columns":7,"violation_count":0,"counts":{},"samples":[],"samples_omitted":0},"broken":{"report_version":1,"status":"failed","complete":true,"data_rows_scanned":5,"data_rows_with_violations":4,"header_columns":7,"violation_count":9,"counts":{"below_min":2,"blank_required":1,"duplicate_key":1,"invalid_boolean":1,"invalid_date":1,"invalid_integer":1,"invalid_number":1,"not_in_enum":1},"samples":[{"code":"invalid_date","row":2,"column":2},{"code":"below_min","row":2,"column":3},{"code":"below_min","row":2,"column":4},{"code":"not_in_enum","row":2,"column":5},{"code":"invalid_boolean","row":2,"column":6},{"code":"duplicate_key","row":3,"key":1,"first_row":1},{"code":"invalid_integer","row":4,"column":3},{"code":"invalid_number","row":4,"column":4},{"code":"blank_required","row":5,"column":1}],"samples_omitted":0},"batch-clean":{"report_version":1,"status":"passed","complete":true,"data_rows_scanned":100000,"data_rows_with_violations":0,"header_columns":7,"violation_count":0,"counts":{},"samples":[],"samples_omitted":0},"batch-broken":{"report_version":1,"status":"failed","complete":true,"data_rows_scanned":100000,"data_rows_with_violations":4,"header_columns":7,"violation_count":4,"counts":{"below_min":1,"duplicate_key":1,"invalid_date":1,"not_in_enum":1},"samples":[{"code":"duplicate_key","row":2,"key":1,"first_row":1},{"code":"invalid_date","row":3,"column":2},{"code":"below_min","row":4,"column":3},{"code":"not_in_enum","row":5,"column":5}],"samples_omitted":0}}</script>
+<script>
+"use strict";
+const reports=JSON.parse(document.getElementById("reports").textContent);
+const labels={clean:"3-record clean export",broken:"5-record export with known defects","batch-clean":"100,000-record clean export","batch-broken":"100,000-record export, 4 injected defects"};
+const $=id=>document.getElementById(id);
+const node=(tag,value,cls)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;};
+function render(key){
+ const r=reports[key]; const complete=r.complete;
+ document.querySelectorAll("[data-report]").forEach(btn=>btn.setAttribute("aria-pressed", String(btn.dataset.report===key)));
+ $("status").textContent=r.status+(complete?"":" (incomplete)");
+ $("status").className="status"+(r.status==="passed"?"":" failed");
+ $("fixture-label").textContent=labels[key];
+ $("rows").textContent=r.data_rows_scanned.toLocaleString("en-US");
+ $("bad-rows").textContent=r.data_rows_with_violations.toLocaleString("en-US");
+ $("violations").textContent=r.violation_count.toLocaleString("en-US");
+ const types=Object.entries(r.counts),counts=$("counts");counts.replaceChildren();
+ if(!types.length)counts.append(node("p","No violations found."));
+ else{
+  const max=Math.max(...types.map(([,v])=>v)),list=node("ul",undefined,"bars");
+  types.forEach(([code,value])=>{const li=node("li");li.append(node("span",code),node("strong",String(value)));const track=node("div",undefined,"track"),fill=node("div",undefined,"fill");fill.style.width=(value/max*100)+"%";track.append(fill);li.append(track);list.append(li);});
+  counts.append(list);
+ }
+ const samples=$("samples");samples.replaceChildren();
+ if(!r.samples.length)samples.append(node("p","No error locations to show."));
+ else{
+  const wrap=node("div",undefined,"table-wrap"),table=node("table"),head=node("thead"),hr=node("tr");
+  ["Code","Row","Location"].forEach(t=>{const th=node("th",t);th.scope="col";hr.append(th);});head.append(hr);table.append(head);const body=node("tbody");
+  r.samples.forEach(s=>{const row=node("tr");row.append(node("td",s.code),node("td",String(s.row??"—")),node("td",s.column?"Column "+s.column:s.key?"Key "+s.key+", first row "+s.first_row:"—"));body.append(row);});table.append(body);wrap.append(table);samples.append(wrap);
+ }
+ $("report-json").textContent=JSON.stringify(r,null,2);
+}
+document.querySelectorAll("[data-report]").forEach(btn=>btn.addEventListener("click",()=>render(btn.dataset.report)));
+render("clean");
+</script>
+</body>
+</html>

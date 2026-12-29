@@ -8,7 +8,7 @@ It uses the Python standard library only at runtime; no API keys, network calls,
 
 ## Quick start
 
-Requires Python 3.9 or newer. No installation needed when running from the repository root:
+Requires Python 3.11 or newer. No installation needed when running from the repository root:
 
 ```sh
 git clone https://github.com/LeORM96/TableGuard.git
@@ -112,6 +112,10 @@ A deterministic synthetic export injects four distinct failures at logical recor
 - Retained unique-key values have an approximate 64 MiB storage budget. No claim of hard process memory/time isolation: wide rows and Python object overhead add cost. Don't use as an untrusted multi-tenant service without external resource limits and input isolation. Files must not change during inspection.
 - JSON output is intended for automation, not as an anonymization guarantee; counts and row positions may be identifying in context. Avoid placing customer data or reports in public issues. The tool doesn't redact source files, detect business fraud, check foreign keys, or evaluate all possible spreadsheet dialects/formula safety.
 - No model or AI inference is performed in the validation engine. Development is AI-agent-assisted, disclosed for transparent attribution.
+
+## Browser evidence demo
+
+The [hosted report replay](https://leorm96.github.io/TableGuard/) displays four actual synthetic CLI reports without uploading or validating files in the browser. Rebuild the page with `python examples/build_demo.py` and verify reproducibility with `python examples/build_demo.py --check`.
 
 ## Development
 

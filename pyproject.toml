@@ -7,7 +7,7 @@ name = "tableguard-csv-contract"
 version = "0.1.0"
 description = "Offline CSV quality gate for privacy-minimized contract validation"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Shahid Mulani" }]
