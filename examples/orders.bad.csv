@@ -1,0 +1,6 @@
+order_id,submitted_on,units,total_inr,status,gift,note
+DEMO-100,2026-12-01,2,149.50,paid,false,
+DEMO-101,2026-02-30,0,-10,processing,yes,
+DEMO-100,2026-12-05,3,750.00,cancelled,false,
+DEMO-103,2026-12-06,2.5,NaN,paid,true,
+,2026-12-06,1,99.00,paid,false,

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "allow_extra_columns": false,
+  "columns": [
+    {"name": "order_id", "type": "string", "min_length": 4},
+    {"name": "submitted_on", "type": "date"},
+    {"name": "units", "type": "integer", "min": 1, "max": 10000},
+    {"name": "total_inr", "type": "number", "min": 0, "max": 1000000},
+    {"name": "status", "type": "string", "enum": ["pending", "paid", "cancelled"]},
+    {"name": "gift", "type": "boolean"},
+    {"name": "note", "type": "string", "nullable": true, "required_column": false}
+  ],
+  "unique_keys": [["order_id"]]
+}
