@@ -16,22 +16,28 @@ def main():
     parser.add_argument("--max-rows", type=int, help="Optional TableGuard row limit")
     args = parser.parse_args()
 
-    command = [
-        sys.executable, "-m", "tableguard", str(args.csv.resolve()),
-        "--contract", str(args.contract.resolve()), "--max-samples", "0",
-    ]
-    if args.max_rows is not None:
-        command.extend(["--max-rows", str(args.max_rows)])
     try:
+        command = [
+            sys.executable, "-m", "tableguard", str(args.csv.resolve()),
+            "--contract", str(args.contract.resolve()), "--max-samples", "0",
+        ]
+        if args.max_rows is not None:
+            command.extend(["--max-rows", str(args.max_rows)])
         result = subprocess.run(
             command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
         )
         report = json.loads(result.stdout)
-    except (OSError, UnicodeError, json.JSONDecodeError):
+    except (OSError, RuntimeError, UnicodeError, json.JSONDecodeError):
         print("STOP: no usable report (operational error)", file=sys.stderr)
         return 2
 
-    if not isinstance(report, dict) or report.get("report_version") != 1:
+    if (
+        not isinstance(report, dict)
+        or type(report.get("report_version")) is not int
+        or report["report_version"] != 1
+        or type(report.get("violation_count")) is not int
+        or report["violation_count"] < 0
+    ):
         print("STOP: unsupported report", file=sys.stderr)
         return 2
 
